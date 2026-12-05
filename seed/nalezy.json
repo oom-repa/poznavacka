@@ -1,0 +1,20 @@
+[
+  { "file": "sykora.jpg", "group": "ptak", "name_cs": "Sýkora koňadra", "name_lat": "Parus major", "confidence": "vysoka", "days_ago": 2, "place": "Praha, zahrada", "note": "U krmítka každé ráno.",
+    "description": "Nejběžnější sýkora u nás, žije v lesích, parcích i na zahradách. Zajímavost: umí si zapamatovat, kde schovala semínka.",
+    "alternatives": [{ "name_cs": "Sýkora modřinka", "name_lat": "Cyanistes caeruleus", "difference": "Je menší a má modrou čepičku místo černé." }] },
+  { "file": "kos.jpg", "group": "ptak", "name_cs": "Kos černý", "name_lat": "Turdus merula", "confidence": "vysoka", "days_ago": 20, "place": "Praha, park", "note": "",
+    "description": "Sameček je celý černý se žlutým zobákem. Ve městech zpívá i v noci pod lampami.",
+    "alternatives": [{ "name_cs": "Špaček obecný", "name_lat": "Sturnus vulgaris", "difference": "Má kratší ocas a lesklé peří s tečkami." }] },
+  { "file": "cervenka.jpg", "group": "ptak", "name_cs": "Červenka obecná", "name_lat": "Erithacus rubecula", "confidence": "stredni", "days_ago": 45, "place": "Jihočeský, les", "note": "Skákala kolem cesty.",
+    "description": "Malý pták s oranžovou hrudí. Ráda doprovází zahradníky a sbírá vyrytý hmyz.",
+    "alternatives": [{ "name_cs": "Rehek domácí", "name_lat": "Phoenicurus ochruros", "difference": "Je tmavě šedý s rezavým ocasem, hruď nemá oranžovou." }] },
+  { "file": "sedmikraska.jpg", "group": "rostlina", "name_cs": "Sedmikráska chudobka", "name_lat": "Bellis perennis", "confidence": "vysoka", "days_ago": 70, "place": "Plzeňský, louka", "note": "",
+    "description": "Kvete skoro celý rok na loukách a trávnících. Večer a za deště květy zavírá.",
+    "alternatives": [{ "name_cs": "Heřmánek pravý", "name_lat": "Matricaria chamomilla", "difference": "Má rozvětvenou lodyhu, jemně dělené listy a voní." }] },
+  { "file": "pampeliska.jpg", "group": "rostlina", "name_cs": "Smetánka lékařská", "name_lat": "Taraxacum officinale", "confidence": "vysoka", "days_ago": 200, "place": "Středočeský, pole", "note": "Celá louka žlutá.",
+    "description": "Lidově pampeliška. Z odkvetlých květů jsou chmýřová „lucerničky“, se kterými si hraje vítr.",
+    "alternatives": [{ "name_cs": "Podběl lékařský", "name_lat": "Tussilago farfara", "difference": "Kvete brzy na jaře ještě před listy a má šupinatou lodyhu." }] },
+  { "file": "hrib.jpg", "group": "houba", "name_cs": "Hřib smrkový", "name_lat": "Boletus edulis", "confidence": "stredni", "days_ago": 100, "place": "Vysočina, smrkový les", "note": "Jen fotka, nesbíráno.",
+    "description": "Oblíbená houba smrkových lesů s hnědým kloboukem a bílou síťkou na třeni.",
+    "alternatives": [{ "name_cs": "Hřib žlučník", "name_lat": "Tylopilus felleus", "difference": "Má tmavou síťku na třeni, narůžovělé rourky a je hořký." }] }
+]

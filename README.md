@@ -1,1 +1,39 @@
-# poznavacka
+# Poznávačka přírody
+
+Vyfotíš ptáka, kytku, houbu, brouka nebo rybu a appka řekne, co to je – s jistotou, podobnými druhy a zajímavostí. Nálezy si ukládáš do vlastní sbírky (lifelist) a každý nový druh se oslaví jako „PRVNÍ NÁLEZ!“. Zadání: [Trello karta](https://trello.com/c/zVRIiVuz).
+
+**Stack:** Next.js 16 (App Router) + TypeScript + Tailwind (mobile-first PWA, focení kamerou), Neon Postgres (Frankfurt) + Drizzle, Neon Auth (e-mail + heslo), Neon Object Storage (privátní bucket, krátkodobé presigned URL), Anthropic API (Claude s vision, strukturovaný JSON). Hosting Vercel (`fra1`), `Dockerfile` jako záložní cesta.
+
+## Jak to funguje
+
+1. **Určení** (`/urcit`, `components/identifier.tsx`): prohlížeč fotku zmenší (JPEG, max. 1600 px) a nahraje přes presigned PUT; `/api/identify` započte pokus do měsíčního limitu (`MONTHLY_LIMIT`, výchozí 50) a pošle fotku Claudovi (`lib/ai.ts`) i s krajem a prostředím. U hub appka varování „Nikdy nejez houbu jen podle aplikace!“ doplní vždy sama (`withSafety` v `lib/groups.ts`).
+2. **Sbírka** (`/sbirka`): druhy = view `species` (unikátní český název na uživatele), filtr podle skupiny, hledání bez diakritiky česky i latinsky, detail druhu s timeline nálezů (`/druh/[název]`).
+3. **Oprava určení**: před uložením i v detailu nálezu (`/nalez/[id]`) – našeptávač nad uloženými druhy nebo volný text; nález se označí jako ručně opravený.
+4. **Statistiky** (`/statistiky`): druhy celkem a po skupinách, graf nálezů po měsících, druh měsíce.
+
+**Soukromí:** každý dotaz filtruje podle přihlášeného uživatele (`lib/data.ts`, `app/actions.ts`); cizí nález vrací 404. Fotky leží pod `<userId>/` a presigned URL (5 min) vydává server.
+
+## Struktura
+
+- `app/` – stránky, server actions (`app/actions.ts`), `app/api/identify`, `app/api/health`
+- `lib/` – `ai.ts` (prompt a JSON schéma), `groups.ts` (čistá logika: skupiny, varování, statistiky), `data.ts`, `usage.ts` (limit), `storage.ts` (S3), `schema.ts` (zrcadlí migrace)
+- `migrations/NNN_*.sql` + `scripts/migrate.mjs` – migrace (na Vercelu při produkčním buildu); nasazenou migraci needitovat, přidat novou
+- `seed/` + `scripts/seed.mjs` – 6 ukázkových nálezů (vlastní ilustrace) pro účet `SEED_EMAIL`
+- `tests/` – `node --test`
+
+## Spuštění
+
+```bash
+cp .env.example .env.local   # hodnoty z Neon konzole (Postgres / Auth / Storage) a Anthropic
+npm install
+npm run db:migrate
+npm run dev                   # zaregistrujte demo účet
+SEED_EMAIL=demo@poznavacka-demo.cz npm run db:seed
+npm test && npm run lint && npm run build
+```
+
+Docker: `docker build -t poznavacka . && docker run -p 3000:3000 --env-file .env.local poznavacka` (při startu proběhnou migrace).
+
+## Nasazení (Vercel)
+
+Projekt napojený na repo, framework **Next.js** (výslovně), region `fra1`, build command `npm run vercel-build`, Node 22, proměnné z `.env.example` jako *sensitive* (`ANTHROPIC_API_KEY` jako sdílená proměnná týmu). V Neonu přidat produkční adresu do *Auth → trusted domains*. Postup: `PLAYBOOK.md` v `oom-repa/factory`.
