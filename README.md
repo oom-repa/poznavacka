@@ -4,6 +4,8 @@ Vyfotíš ptáka, kytku, houbu, brouka nebo rybu a appka řekne, co to je – s 
 
 **Stack:** Next.js 16 (App Router) + TypeScript + Tailwind (mobile-first PWA, focení kamerou), Neon Postgres (Frankfurt) + Drizzle, Neon Auth (e-mail + heslo), Neon Object Storage (privátní bucket, krátkodobé presigned URL), Anthropic API (Claude s vision, strukturovaný JSON). Hosting Vercel (`fra1`), `Dockerfile` jako záložní cesta.
 
+Vyzkoušení: na přihlašovací stránce stačí jméno `demo` a heslo `demo`; server je přeloží na demo účet `demo@poznavacka-demo.cz` a jeho heslo bere z env `DEMO_PASSWORD` (`lib/demo-account.ts`).
+
 ## Jak to funguje
 
 1. **Určení** (`/urcit`, `components/identifier.tsx`): prohlížeč fotku zmenší (JPEG, max. 1600 px) a nahraje přes presigned PUT; `/api/identify` započte pokus do měsíčního limitu (`MONTHLY_LIMIT`, výchozí 50) a pošle fotku Claudovi (`lib/ai.ts`) i s krajem a prostředím. U hub appka varování „Nikdy nejez houbu jen podle aplikace!“ doplní vždy sama (`withSafety` v `lib/groups.ts`).
