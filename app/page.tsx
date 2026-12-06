@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GroupChips } from "@/components/group-chips";
 import { Photo } from "@/components/photo";
 import { currentUser } from "@/lib/auth";
+import { ensureDemoData } from "@/lib/demo-data";
 import { recentFinds, speciesPerGroup } from "@/lib/data";
 import { GROUPS } from "@/lib/groups";
 import { photoUrl } from "@/lib/storage";
@@ -29,6 +30,7 @@ export default async function Home() {
     );
   }
 
+  await ensureDemoData(user.id);
   const [counts, recent, used] = await Promise.all([speciesPerGroup(user.id), recentFinds(user.id), usedThisMonth(user.id)]);
   const total = Object.values(counts).reduce((a, b) => a + (b ?? 0), 0);
   const photos = await Promise.all(recent.map((r) => photoUrl(r.storagePath)));

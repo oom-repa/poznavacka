@@ -6,6 +6,8 @@ Vyfotíš ptáka, kytku, houbu, brouka nebo rybu a appka řekne, co to je – s 
 
 Vyzkoušení: na přihlašovací stránce stačí jméno `demo` a heslo `demo`; server je přeloží na demo účet `demo@poznavacka-demo.cz` a jeho heslo bere z env `DEMO_PASSWORD` (`lib/demo-account.ts`).
 
+Každý uživatel, který ještě nemá vlastní nálezy, dostane po přihlášení jednou 6 ukázkových nálezů ze `seed/` (`lib/demo-data.ts`, značka v tabulce `demo_seeded`).
+
 ## Jak to funguje
 
 1. **Určení** (`/urcit`, `components/identifier.tsx`): prohlížeč fotku zmenší (JPEG, max. 1600 px) a nahraje přes presigned PUT; `/api/identify` započte pokus do měsíčního limitu (`MONTHLY_LIMIT`, výchozí 50) a pošle fotku Claudovi (`lib/ai.ts`) i s krajem a prostředím. U hub appka varování „Nikdy nejez houbu jen podle aplikace!“ doplní vždy sama (`withSafety` v `lib/groups.ts`).

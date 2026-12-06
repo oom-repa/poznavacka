@@ -40,3 +40,7 @@ export async function readObject(key: string) {
   const response = await s3().send(new GetObjectCommand({ Bucket: bucket(), Key: key }));
   return Buffer.from(await response.Body!.transformToByteArray());
 }
+
+export async function putObject(key: string, body: Buffer, contentType: string) {
+  await s3().send(new PutObjectCommand({ Bucket: bucket(), Key: key, Body: body, ContentType: contentType }));
+}
