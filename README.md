@@ -1,12 +1,55 @@
 # Poznávačka přírody
 
-Vyfotíš ptáka, kytku, houbu, brouka nebo rybu a appka řekne, co to je – s jistotou, podobnými druhy a zajímavostí. Nálezy si ukládáš do vlastní sbírky (lifelist) a každý nový druh se oslaví jako „PRVNÍ NÁLEZ!“. Zadání: [Trello karta](https://trello.com/c/zVRIiVuz).
+Vyfotíš ptáka, kytku, houbu, brouka nebo rybu a appka řekne, co to je – s jistotou, podobnými druhy a zajímavostí. Nálezy si ukládáš do vlastní sbírky (lifelist) a každý nový druh se oslaví jako „PRVNÍ NÁLEZ!“.
 
 **Stack:** Next.js 16 (App Router) + TypeScript + Tailwind (mobile-first PWA, focení kamerou), Neon Postgres (Frankfurt) + Drizzle, Neon Auth (e-mail + heslo), Neon Object Storage (privátní bucket, krátkodobé presigned URL), Anthropic API (Claude s vision, strukturovaný JSON). Hosting Vercel (`fra1`), `Dockerfile` jako záložní cesta.
 
 Vyzkoušení: na přihlašovací stránce stačí jméno `demo` a heslo `demo`; server je přeloží na demo účet `demo@poznavacka-demo.cz` a jeho heslo bere z env `DEMO_PASSWORD` (`lib/demo-account.ts`).
 
 Každý uživatel, který ještě nemá vlastní nálezy, dostane po přihlášení jednou 6 ukázkových nálezů ze `seed/` (`lib/demo-data.ts`, značka v tabulce `demo_seeded`).
+
+## Kontext
+
+Co appka řeší a proč. Tahle sekce je zadání pro vývojáře a coding agenty; zbytek README popisuje, co je hotové a jak to spustit.
+
+### Problém
+Člověk venku vidí ptáka, kytku, houbu nebo brouka a chce vědět, co to je.
+
+### Pro koho
+Lidé, kteří chodí do přírody; výsledek má být srozumitelný i dítěti.
+
+### Co má appka dělat
+- Určení je jádro: vyfotit nebo nahrát fotku, volitelně kraj a prostředí. Výsledek: skupina, český a latinský název, míra jistoty, 2–3 podobné druhy s odlišovacími znaky, krátký popis a zajímavost. Bere se ohled na výskyt ve střední Evropě.
+- U hub vždy povinné varování: nikdy nejez houbu jen podle aplikace.
+- Sbírka nálezů: fotka, druh, datum, volitelně místo a poznámka; počet unikátních druhů po skupinách; nový druh se oslaví jako první nález. Galerie s filtrem, hledáním a detailem druhu.
+- Ruční oprava určení s našeptávačem; AI se může mýlit.
+- Statistiky: druhy celkem a po skupinách, nálezy po měsících, druh měsíce.
+- Fotky jsou soukromé; měsíční limit určení s počítadlem.
+
+### Co záměrně není v rozsahu
+- Určování podle zvuku, modely běžící bez připojení, komunita a sdílení, mapy, export do jiných služeb, platby.
+
+### Hotovo, když
+1. Vyfotím ptáka mobilem a dostanu určení s jistotou, alternativami a zajímavostí.
+2. Uložím nález; nový druh se oslaví a sbírka se přepočítá.
+3. Špatné určení ručně opravím.
+4. U houby je vždy varování; limit určení se hlídá.
+
+### Kde je potenciál a co má prototyp ověřit
+- Oblast je vyřešená kvalitními appkami zdarma (Merlin, iNaturalist a Seek, PlantNet) a obecné modely to umějí taky. Samostatná appka bez vlastních dat nebo komunity se těžko prosadí.
+- Smysl prototypu: ukázka, jak dobře to dnešní modely zvládnou, a radost ze sbírání.
+- Ověřit: jak často je určení správně, podle skupin.
+
+### Rizika a hranice
+- Jedlost hub: appka nesmí sloužit k rozhodnutí, co jíst.
+- Volání AI něco stojí, proto limit.
+- Nápad je v archivu.
+
+### Zásady pro prototyp
+- Řeší se hlavní průchod, ne okrajové stavy. Appka má vypadat jako hotový produkt, uvnitř zůstat jednoduchá.
+- Nemusí být v produkční kvalitě, ale musí jít snadno hlásit a rychle opravovat chyby.
+- Rozhoduje, jestli prototyp ukáže podnikatelský potenciál nápadu.
+- Repo je veřejné: žádná tajemství, v seedu jen vymyšlená data.
 
 ## Jak to funguje
 
