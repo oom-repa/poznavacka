@@ -56,3 +56,29 @@ export const demoSeeded = pgTable("demo_seeded", {
   userId: text("user_id").primaryKey(),
   seededAt: timestamp("seeded_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/** Zpětná vazba (migrations/004_feedback.sql, lib/feedback.ts). */
+export const feedback = pgTable("feedback", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  kind: text("kind").$type<"chyba" | "napad" | "dojem" | "otazka" | "oprava">().notNull(),
+  message: text("message").notNull().default(""),
+  who: text("who").notNull().default(""),
+  referrer: text("referrer").notNull().default(""),
+  question: text("question").notNull().default(""),
+  rating: text("rating").$type<"up" | "down">(),
+  ref: text("ref").notNull().default(""),
+  group: text("group").notNull().default(""),
+  suggested: text("suggested").notNull().default(""),
+  corrected: text("corrected").notNull().default(""),
+  photoPath: text("photo_path").notNull().default(""),
+  pageUrl: text("page_url").notNull().default(""),
+  appVersion: text("app_version").notNull().default(""),
+  userId: text("user_id").notNull().default(""),
+  userEmail: text("user_email").notNull().default(""),
+  userRole: text("user_role").notNull().default(""),
+  userAgent: text("user_agent").notNull().default(""),
+  viewport: text("viewport").notNull().default(""),
+  consoleError: text("console_error").notNull().default(""),
+  issueUrl: text("issue_url").notNull().default(""),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});

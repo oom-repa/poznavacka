@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { feedbackUser, recordFeedback } from "@/lib/feedback";
 import { isGroup, withSafety, type Identification } from "@/lib/groups";
 import { observations } from "@/lib/schema";
 import { ownsKey, uploadUrl } from "@/lib/storage";
@@ -82,6 +83,14 @@ export async function saveObservation(input: SaveInput) {
       manuallyCorrected: corrected,
     })
     .returning({ id: observations.id });
+  if (nameCs.toLowerCase() !== result.name_cs.toLowerCase()) {
+    // Ruční oprava = zpětná vazba k určení (navrženo → opraveno); jen do databáze, ne jako issue.
+    await recordFeedback(
+      { kind: "oprava", ref: input.key, group: result.group, suggested: result.name_cs, corrected: nameCs, rating: "down", pageUrl: "/urcit" },
+      feedbackUser(user),
+      { issue: false },
+    );
+  }
   revalidatePath("/", "layout");
   return { id: row.id, firstFind };
 }
@@ -114,6 +123,21 @@ export async function updateObservation(id: string, form: FormData) {
       manuallyCorrected: corrected,
     })
     .where(eq(observations.id, current.id));
+  if (nameCs.toLowerCase() !== current.nameCs.toLowerCase()) {
+    await recordFeedback(
+      {
+        kind: "oprava",
+        ref: current.storagePath,
+        group: current.group,
+        suggested: current.nameCs,
+        corrected: nameCs,
+        rating: "down",
+        pageUrl: `/nalez/${current.id}`,
+      },
+      feedbackUser(user),
+      { issue: false },
+    );
+  }
   revalidatePath("/", "layout");
   redirect(`/nalez/${current.id}${nameCs !== current.nameCs && !(await hasSpecies(user.id, nameCs, current.id)) ? "?prvni=1" : ""}`);
 }

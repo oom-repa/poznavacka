@@ -62,6 +62,10 @@ export default async function StatsPage() {
         </ul>
       </section>
 
+      <Link href="/statistiky/presnost" className="card block text-emerald-900">
+        🎯 <strong>Jak přesně AI určuje</strong> – podíl správných určení podle skupin a nejčastější opravy →
+      </Link>
+
       <section className="card">
         <h2 className="mb-3 font-semibold text-emerald-900">Nálezy po měsících</h2>
         <div className="flex h-40 items-end gap-1" role="img" aria-label="Graf nálezů po měsících">
