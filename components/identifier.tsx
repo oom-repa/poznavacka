@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { prepareUpload, saveObservation } from "@/app/actions";
+import { QuestionPrompt } from "@/components/feedback";
 import { ResultCard } from "@/components/result-card";
 import { SpeciesInputs } from "@/components/species-input";
 import { HABITATS, REGIONS, type Identification } from "@/lib/groups";
@@ -194,6 +195,13 @@ export function Identifier({ names }: { names: { nameCs: string; nameLat: string
       {result && (
         <>
           <ResultCard result={result} photoUrl={preview} />
+          <QuestionPrompt
+            key={key}
+            question={result.confidence === "nizka" ? "dalsi_fotka" : "spravne"}
+            photoKey={key}
+            group={result.group}
+            suggested={result.name_cs}
+          />
           <form onSubmit={save} className="card space-y-3">
             <h2 className="text-xl font-semibold text-emerald-900">Uložit do sbírky</h2>
             <p className="text-sm text-stone-600">AI se může mýlit – název můžeš přepsat nebo vybrat z druhů, které už máš.</p>
