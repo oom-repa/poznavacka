@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { DemoButtons } from "@/components/demo-buttons";
+import { DEMO_ACCOUNTS, DEMO_PASSWORD_PUBLIC } from "@/lib/demo-account";
 
 export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const [error, setError] = useState("");
@@ -31,26 +33,62 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
     }
   }
 
+  const isSignIn = mode === "sign-in";
+
   return (
-    <form onSubmit={submit} className="mx-auto mt-16 flex max-w-sm flex-col gap-3 px-4">
-      <h1 className="text-2xl font-bold">{mode === "sign-up" ? "Registrace" : "Přihlášení"}</h1>
-      {mode === "sign-up" && <input name="name" placeholder="Jméno" required className="input" />}
-      <input name="email" type={mode === "sign-up" ? "email" : "text"} inputMode="email" placeholder="E-mail" required className="input" />
-      <input name="password" type="password" placeholder="Heslo (aspoň 8 znaků)" minLength={mode === "sign-up" ? 8 : undefined} required className="input" />
-      {error && <p className="text-red-600">{error}</p>}
-      <button disabled={pending} className="btn-primary">
-        {mode === "sign-up" ? "Zaregistrovat" : "Přihlásit"}
-      </button>
-      {mode === "sign-up" ? (
-        <Link href="/auth/sign-in" className="text-sm text-emerald-700">
-          Už mám účet
-        </Link>
-      ) : (
-        <Link href="/auth/sign-up" className="text-sm text-emerald-700">
-          Nemám účet – registrace
-        </Link>
+    <div className="mx-auto mt-10 flex max-w-sm flex-col gap-6 px-4">
+      {isSignIn && (
+        <section className="card space-y-3 bg-gradient-to-br from-emerald-50 to-lime-50" aria-label="Vyzkoušet demo">
+          <h1 className="text-2xl font-bold text-emerald-900">Vyzkoušet demo</h1>
+          <p className="text-sm text-stone-600">Bez registrace a bez hesla, jedním kliknutím.</p>
+          <DemoButtons />
+          <Link href="/o-demu" className="block text-sm text-emerald-700 underline">
+            O tomto demu: co funguje a co je simulované
+          </Link>
+        </section>
       )}
-      {mode === "sign-in" && <p className="text-xs opacity-60">Vyzkoušení: jméno demo, heslo demo</p>}
-    </form>
+
+      <form onSubmit={submit} className="flex flex-col gap-3">
+        <h2 className={isSignIn ? "text-xl font-semibold" : "text-2xl font-bold"}>{isSignIn ? "Přihlášení" : "Registrace"}</h2>
+        {!isSignIn && <input name="name" placeholder="Jméno" required className="input" />}
+        <input
+          name="email"
+          type={isSignIn ? "text" : "email"}
+          inputMode="email"
+          autoCapitalize="none"
+          placeholder={isSignIn ? "E-mail nebo demo jméno" : "E-mail"}
+          aria-label={isSignIn ? "E-mail nebo demo jméno" : "E-mail"}
+          required
+          className="input"
+        />
+        <input
+          name="password"
+          type="password"
+          placeholder={isSignIn ? "Heslo" : "Heslo (aspoň 8 znaků)"}
+          aria-label="Heslo"
+          minLength={isSignIn ? undefined : 8}
+          required
+          className="input"
+        />
+        {error && <p className="text-red-600">{error}</p>}
+        <button disabled={pending} className={isSignIn ? "btn" : "btn-primary"}>
+          {isSignIn ? "Přihlásit" : "Zaregistrovat"}
+        </button>
+        {isSignIn ? (
+          <Link href="/auth/sign-up" className="text-sm text-emerald-700">
+            Nemám účet – registrace
+          </Link>
+        ) : (
+          <Link href="/auth/sign-in" className="text-sm text-emerald-700">
+            Už mám účet
+          </Link>
+        )}
+        {isSignIn && (
+          <p className="text-xs opacity-60">
+            Demo ručně: jméno {DEMO_ACCOUNTS[0].login}, heslo {DEMO_PASSWORD_PUBLIC}
+          </p>
+        )}
+      </form>
+    </div>
   );
 }

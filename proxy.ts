@@ -1,11 +1,11 @@
 import type { NextRequest } from "next/server";
 import { auth } from "@/lib/auth";
 
-// Bez přihlášení: úvodní stránka, health, zpětná vazba (i od nepřihlášených) a webhook Neon Auth, ověřený podpisem (přihlašovací stránky a /api/auth jsou veřejné samy).
+// Bez přihlášení: úvodní stránka, „O tomto demu“, health, zpětná vazba (i od nepřihlášených) a webhook Neon Auth, ověřený podpisem (přihlašovací stránky a /api/auth jsou veřejné samy).
 export default function proxy(request: NextRequest) {
   return auth().middleware({
     loginUrl: "/auth/sign-in",
-    publicRoutes: ["/", "/api/health", "/api/feedback", "/api/neon-auth-webhook", "/manifest.webmanifest"],
+    publicRoutes: ["/", "/o-demu", "/api/health", "/api/feedback", "/api/neon-auth-webhook", "/manifest.webmanifest"],
   })(request);
 }
 
