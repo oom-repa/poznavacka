@@ -17,7 +17,7 @@ export const DEMO_WORKS = [
 export const DEMO_SIMULATED = [
   "Ukázkové nálezy (6 druhů ptáků, kytek a hub) jsou vymyšlené a místo fotek mají ilustrace. Data se počítají relativně k dnešku, aby sbírka nevypadala zastarale.",
   "Demo účet je jeden společný pro všechny návštěvníky: co jeden uloží, vidí i ostatní, a denní limit určení se sdílí.",
-  "Všechna data v demu jsou vymyšlená.",
+  "Všechna data v demu jsou vymyšlená. Tlačítkem „Přegenerovat demo data“ na této stránce se demo kdykoli vrátí do výchozího stavu.",
 ];
 
 export const DEMO_MISSING = [

@@ -72,7 +72,7 @@ Stejný text je v appce na stránce „O tomto demu“ (`/o-demu`, zdroj `lib/de
 
 - Ukázkové nálezy (6 druhů ptáků, kytek a hub) jsou vymyšlené a místo fotek mají ilustrace. Data se počítají relativně k dnešku, aby sbírka nevypadala zastarale.
 - Demo účet je jeden společný pro všechny návštěvníky: co jeden uloží, vidí i ostatní, a denní limit určení se sdílí.
-- Všechna data v demu jsou vymyšlená.
+- Všechna data v demu jsou vymyšlená. Tlačítkem „Přegenerovat demo data“ na stránce „O tomto demu“ se demo kdykoli vrátí do výchozího stavu (smaže nálezy a fotky demo účtů a jejich měsíční počítadlo určení a nahraje výchozí ukázky s daty podle dnešního dne; denní strop AI a zpětná vazba zůstávají).
 
 **Co zatím chybí**
 

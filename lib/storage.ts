@@ -1,4 +1,4 @@
-import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, GetObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 // Neon Object Storage (S3 API), privátní bucket. Prohlížeč dostává jen krátkodobé presigned URL,
@@ -43,4 +43,17 @@ export async function readObject(key: string) {
 
 export async function putObject(key: string, body: Buffer, contentType: string) {
   await s3().send(new PutObjectCommand({ Bucket: bucket(), Key: key, Body: body, ContentType: contentType }));
+}
+
+/** Smaže všechny soubory pod prefixem (např. `<userId>/` při přegenerování demo dat). */
+export async function deletePrefix(prefix: string) {
+  if (!prefix.endsWith("/") || prefix.length < 2) throw new Error("Neplatný prefix");
+  let token: string | undefined;
+  do {
+    const page = await s3().send(new ListObjectsV2Command({ Bucket: bucket(), Prefix: prefix, ContinuationToken: token }));
+    for (const item of page.Contents ?? []) {
+      if (item.Key) await s3().send(new DeleteObjectCommand({ Bucket: bucket(), Key: item.Key }));
+    }
+    token = page.IsTruncated ? page.NextContinuationToken : undefined;
+  } while (token);
 }
