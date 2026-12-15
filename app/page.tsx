@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DemoButtons } from "@/components/demo-buttons";
 import { GroupChips } from "@/components/group-chips";
 import { Photo } from "@/components/photo";
 import { currentUser } from "@/lib/auth";
@@ -26,6 +27,10 @@ export default async function Home() {
             Přihlásit
           </Link>
         </div>
+        <section className="card mx-auto max-w-sm space-y-2 text-left" aria-label="Vyzkoušet demo">
+          <h2 className="text-center text-lg font-semibold text-emerald-900">Vyzkoušet bez registrace</h2>
+          <DemoButtons />
+        </section>
       </div>
     );
   }

@@ -4,7 +4,7 @@ Vyfotíš ptáka, kytku, houbu, brouka nebo rybu a appka řekne, co to je – s 
 
 **Stack:** Next.js 16 (App Router) + TypeScript + Tailwind (mobile-first PWA, focení kamerou), Neon Postgres (Frankfurt) + Drizzle, Neon Auth (e-mail + heslo), Neon Object Storage (privátní bucket, krátkodobé presigned URL), Anthropic API (Claude s vision, strukturovaný JSON). Hosting Vercel (`fra1`), `Dockerfile` jako záložní cesta.
 
-Vyzkoušení: na přihlašovací stránce stačí jméno `demo` a heslo `demo`; server je přeloží na demo účet `demo@poznavacka-demo.cz` a jeho heslo bere z env `DEMO_PASSWORD` (`lib/demo-account.ts`).
+Vyzkoušení: na úvodní i přihlašovací stránce tlačítko „Vyzkoušet jako sběratel Petr“ přihlásí jedním kliknutím (ručně jméno `petr` nebo `demo`, heslo `demo`). Server demo jméno přeloží na demo účet `demo@poznavacka-demo.cz`, jeho skutečné heslo bere z env `DEMO_PASSWORD` a když účet ještě neexistuje, při prvním přihlášení ho sám založí (bez registrace, webhook Neon Auth demo e-mail pustí). Demo účty a jejich popisy jsou v `lib/demo-account.ts`; další role = další položka v `DEMO_ACCOUNTS`.
 
 Každý uživatel, který ještě nemá vlastní nálezy, dostane po přihlášení jednou 6 ukázkových nálezů ze `seed/` (`lib/demo-data.ts`, značka v tabulce `demo_seeded`).
 
@@ -75,8 +75,7 @@ Lidé, kteří chodí do přírody; výsledek má být srozumitelný i dítěti.
 cp .env.example .env.local   # hodnoty z Neon konzole (Postgres / Auth / Storage) a Anthropic
 npm install
 npm run db:migrate
-npm run dev                   # zaregistrujte demo účet
-SEED_EMAIL=demo@poznavacka-demo.cz npm run db:seed
+npm run dev                   # demo účet se založí sám při „Vyzkoušet jako …“ (potřebuje DEMO_PASSWORD)
 npm test && npm run lint && npm run build
 ```
 

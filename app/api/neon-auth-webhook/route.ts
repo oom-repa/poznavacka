@@ -1,4 +1,5 @@
 import { isEmailAllowed } from "@/lib/allowed-emails";
+import { isDemoEmail } from "@/lib/demo-account";
 import { verifyWebhook } from "@/lib/neon-auth-webhook";
 
 // Blokující webhook Neon Auth (user.before_create): skutečná kontrola ALLOWED_EMAILS,
@@ -15,7 +16,10 @@ export async function POST(request: Request) {
 
   if (event.event_type !== "user.before_create") return Response.json({});
 
-  if (isEmailAllowed(String(event.user?.email ?? ""), process.env.ALLOWED_EMAILS)) {
+  const email = String(event.user?.email ?? "");
+  // Demo účty zakládá server sám při prvním přihlášení „Vyzkoušet jako …“ (app/api/auth), jen když je demo zapnuté.
+  const demo = Boolean(process.env.DEMO_PASSWORD) && isDemoEmail(email);
+  if (demo || isEmailAllowed(email, process.env.ALLOWED_EMAILS)) {
     return Response.json({ allowed: true });
   }
   return Response.json({
