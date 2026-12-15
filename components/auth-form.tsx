@@ -42,6 +42,9 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           <h1 className="text-2xl font-bold text-emerald-900">Vyzkoušet demo</h1>
           <p className="text-sm text-stone-600">Bez registrace a bez hesla, jedním kliknutím.</p>
           <DemoButtons />
+          <Link href="/o-demu" className="block text-sm text-emerald-700 underline">
+            O tomto demu: co funguje a co je simulované
+          </Link>
         </section>
       )}
 

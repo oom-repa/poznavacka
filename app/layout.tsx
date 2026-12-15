@@ -34,14 +34,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/statistiky" className="font-medium text-emerald-800">
                   Statistiky
                 </Link>
-                <span className="ml-auto text-sm text-stone-500">
+                <Link href="/o-demu" className="ml-auto text-sm text-stone-500 hover:text-stone-900">
+                  O demu
+                </Link>
+                <span className="text-sm text-stone-500">
                   <SignOutButton />
                 </span>
               </>
             ) : (
-              <Link href="/auth/sign-in" className="ml-auto">
-                Přihlásit
-              </Link>
+              <>
+                <Link href="/o-demu" className="ml-auto text-sm text-stone-500 hover:text-stone-900">
+                  O demu
+                </Link>
+                <Link href="/auth/sign-in">Přihlásit</Link>
+              </>
             )}
           </nav>
         </header>
