@@ -1,8 +1,10 @@
 import { currentUser } from "@/lib/auth";
+import { db } from "@/lib/db";
 import { feedbackUser, recordFeedback } from "@/lib/feedback";
 import { isFeedbackKind, QUESTIONS } from "@/lib/feedback-logic";
 import { isGroup } from "@/lib/groups";
 import { ownsKey } from "@/lib/storage";
+import { takeFeedbackSlot } from "@/lib/feedback-limit";
 
 type Body = {
   kind?: string;
@@ -32,6 +34,11 @@ export async function POST(request: Request) {
   // Klíč fotky (určení) jen vlastní; fotka se přikládá jen se zaškrtnutím.
   const ref = user && body.ref && ownsKey(user.id, body.ref) ? body.ref : "";
 
+  // Samotný palec bez věty jen do databáze (statistiky), ať repo se zpětnou vazbou nezahltí.
+  const issue = body.kind !== "otazka" || Boolean(body.message?.trim());
+  const limited = issue ? await takeFeedbackSlot(db(), request.headers, user?.id) : null;
+  if (limited) return Response.json({ error: limited }, { status: 429 });
+
   await recordFeedback(
     {
       kind: body.kind,
@@ -49,8 +56,7 @@ export async function POST(request: Request) {
       consoleError: body.consoleError,
     },
     feedbackUser(user),
-    // Samotný palec bez věty jen do databáze (statistiky), ať repo se zpětnou vazbou nezahltí.
-    { issue: body.kind !== "otazka" || Boolean(body.message?.trim()) },
+    { issue },
   );
   return Response.json({ ok: true });
 }

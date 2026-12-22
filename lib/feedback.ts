@@ -4,6 +4,7 @@ import { db } from "./db";
 import { DEMO_EMAIL } from "./demo-account";
 import { accuracyByGroup, issueBody, issueTitle, topCorrections, type FeedbackRecord } from "./feedback-logic.ts";
 import { feedback } from "./schema";
+import { GITHUB_TIMEOUT_MS } from "./feedback-limit";
 
 // Zpětná vazba: uloží se do tabulky `feedback` a s tokenem se pošle i jako issue do soukromého repa.
 // Token (jen právo zakládat issues v tom jednom repu) zná jen server, do prohlížeče nikdy nejde.
@@ -46,6 +47,7 @@ async function createIssue(record: FeedbackRecord) {
   try {
     const res = await fetch(`https://api.github.com/repos/${repo}/issues`, {
       method: "POST",
+      signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: "application/vnd.github+json",
