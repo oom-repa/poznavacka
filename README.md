@@ -1,5 +1,7 @@
 # Poznávačka přírody
 
+**Běží na:** https://poznavacka-theta.vercel.app
+
 Vyfotíš ptáka, kytku, houbu, brouka nebo rybu a appka řekne, co to je – s jistotou, podobnými druhy a zajímavostí. Nálezy si ukládáš do vlastní sbírky (lifelist) a každý nový druh se oslaví jako „PRVNÍ NÁLEZ!“.
 
 **Stack:** Next.js 16 (App Router) + TypeScript + Tailwind (mobile-first PWA, focení kamerou), Neon Postgres (Frankfurt) + Drizzle, Neon Auth (e-mail + heslo), Neon Object Storage (privátní bucket, krátkodobé presigned URL), Anthropic API (Claude s vision, strukturovaný JSON). Hosting Vercel (`fra1`), `Dockerfile` jako záložní cesta.
